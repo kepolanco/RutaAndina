@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="780.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.rutaandina.controller.ReservasController">
+    <children>
+        <AnchorPane prefHeight="80.0" prefWidth="1000.0" style="-fx-background-color: #5D4037;">
+            <children>
+                <Label layoutX="24.0" layoutY="12.0" style="-fx-text-fill: white; -fx-font-weight: bold;" text="RUTAANDINA — ADMINISTRACIÓN DE RESERVAS">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+                <Label layoutX="24.0" layoutY="42.0" style="-fx-text-fill: white;" text="Registro y precio de los tours de trekking y gastronómicos">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+        <Label layoutX="24" layoutY="96" style="-fx-font-weight: bold;" text="Formulario de reserva">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+
+        <Label layoutX="24" layoutY="134" style="-fx-font-weight: bold;" text="Tipo:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <ComboBox fx:id="cmbTipo" layoutX="150" layoutY="131" prefHeight="27.0" prefWidth="180.0" promptText="Seleccione..." />
+        <Label layoutX="360" layoutY="134" style="-fx-font-weight: bold;" text="Código:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtCodigo" layoutX="470" layoutY="131" prefHeight="27.0" prefWidth="120.0" promptText="R001" />
+
+        <Label layoutX="24" layoutY="172" style="-fx-font-weight: bold;" text="Nombre:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtNombre" layoutX="150" layoutY="169" prefHeight="27.0" prefWidth="180.0" />
+        <Label layoutX="360" layoutY="172" style="-fx-font-weight: bold;" text="Fecha:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <DatePicker fx:id="dpFecha" layoutX="470" layoutY="169" prefHeight="27.0" prefWidth="180.0" />
+
+        <Label layoutX="24" layoutY="210" style="-fx-font-weight: bold;" text="Personas:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <Spinner fx:id="spnPersonas" layoutX="150" layoutY="207" prefHeight="27.0" prefWidth="100.0" />
+        <Label layoutX="360" layoutY="210" style="-fx-font-weight: bold;" text="Pasajero:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <ComboBox fx:id="cmbPasajero" layoutX="470" layoutY="207" prefHeight="27.0" prefWidth="320.0" promptText="Seleccione un pasajero..." />
+
+        <Separator layoutX="24.0" layoutY="248.0" prefWidth="952.0" />
+
+        <Label layoutX="24" layoutY="258" style="-fx-font-weight: bold; -fx-text-fill: #5D4037;" text="Datos de Trekking">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Label>
+        <Label layoutX="24" layoutY="293" style="-fx-font-weight: bold;" text="Dificultad:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <ComboBox fx:id="cmbDificultad" layoutX="150" layoutY="290" prefHeight="27.0" prefWidth="140.0" promptText="Seleccione..." />
+        <Label layoutX="24" layoutY="331" style="-fx-font-weight: bold;" text="Distancia (km):">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtDistanciaKm" layoutX="150" layoutY="328" prefHeight="27.0" prefWidth="140.0" promptText="3 a 30" />
+
+        <Label layoutX="520" layoutY="258" style="-fx-font-weight: bold; -fx-text-fill: #5D4037;" text="Datos de Gastronómico">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Label>
+        <Label layoutX="520" layoutY="293" style="-fx-font-weight: bold;" text="Degustaciones:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <Spinner fx:id="spnDegustaciones" layoutX="650" layoutY="290" prefHeight="27.0" prefWidth="100.0" />
+        <CheckBox fx:id="chkIncluyeVino" layoutX="520" layoutY="332" mnemonicParsing="false" text="Incluye maridaje con vino" />
+
+        <Button fx:id="btnCrear" layoutX="24" layoutY="372" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: GREEN; -fx-text-fill: white; -fx-font-weight: bold;" text="CREAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="btnEditar" layoutX="150" layoutY="372" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #1E90FF; -fx-text-fill: white; -fx-font-weight: bold;" text="EDITAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="btnEliminar" layoutX="276" layoutY="372" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: RED; -fx-text-fill: white; -fx-font-weight: bold;" text="ELIMINAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="btnLimpiar" layoutX="402" layoutY="372" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #708090; -fx-text-fill: white; -fx-font-weight: bold;" text="LIMPIAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="422" prefHeight="36.0" prefWidth="952.0" wrapText="true" />
+
+        <Label layoutX="24" layoutY="470" style="-fx-font-weight: bold;" text="Reservas registradas">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <TableView fx:id="tblReservas" layoutX="24.0" layoutY="500" prefHeight="260.0" prefWidth="952.0">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="70.0" text="CÓDIGO" />
+                <TableColumn fx:id="colTipo" prefWidth="110.0" text="TIPO" />
+                <TableColumn fx:id="colNombre" prefWidth="200.0" text="NOMBRE" />
+                <TableColumn fx:id="colFecha" prefWidth="100.0" text="FECHA" />
+                <TableColumn fx:id="colPersonas" prefWidth="80.0" text="PERSONAS" />
+                <TableColumn fx:id="colPasajero" prefWidth="220.0" text="PASAJERO" />
+                <TableColumn fx:id="colPrecio" prefWidth="130.0" text="PRECIO TOTAL" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>
