@@ -49,7 +49,7 @@ public class ReservasController {
     private CheckBox chkIncluyeVino;
 
     @FXML
-    private Button btnCrear, btnEditar, btnEliminar, btnLimpiar;
+    private Button btnCrear, btnEditar, btnEliminar, btnLimpiar, btnAvanzarEstado;
 
     @FXML
     private Label lblMensaje;
@@ -58,7 +58,7 @@ public class ReservasController {
     private TableView<Reserva> tblReservas;
 
     @FXML
-    private TableColumn<Reserva, String> colCodigo, colTipo, colNombre, colPasajero, colPrecio;
+    private TableColumn<Reserva, String> colCodigo, colTipo, colNombre, colPasajero, colEstado, colPrecio;
 
     @FXML
     private TableColumn<Reserva, LocalDate> colFecha;
@@ -81,6 +81,7 @@ public class ReservasController {
         colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         colPersonas.setCellValueFactory(new PropertyValueFactory<>("cantidadPersonas"));
         colPasajero.setCellValueFactory(new PropertyValueFactory<>("nombrePasajero"));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().getDescripcion()));
         colPrecio.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearPesos(c.getValue().calcularPrecioTotal())));
         tblReservas.setPlaceholder(new Label("No hay reservas para mostrar."));
@@ -96,6 +97,7 @@ public class ReservasController {
         btnCrear.setOnAction(event -> guardarReserva());
         btnEditar.setOnAction(event -> modificarReserva());
         btnEliminar.setOnAction(event -> eliminarReserva());
+        btnAvanzarEstado.setOnAction(event -> avanzarEstado());
         btnLimpiar.setOnAction(event -> {
             cargarPasajeros();
             limpiarCampos();
@@ -131,11 +133,16 @@ public class ReservasController {
             mostrarError("Seleccione una reserva de la tabla para editar.");
             return;
         }
+        if (!seleccionada.esEditable()) {
+            mostrarError("La reserva " + seleccionada.getCodigo() + " está Realizada: no se puede editar.");
+            return;
+        }
         try {
             if (!seleccionada.getFecha().equals(dpFecha.getValue())) {
                 Reserva.validarFechaNoPasada(dpFecha.getValue());
             }
             Reserva reserva = crearDesdeFormulario(); // el código no cambia (campo bloqueado)
+            reserva.setEstado(seleccionada.getEstado());
             dao.actualizar(reserva);
             listarReservas();
             limpiarCampos();
@@ -150,6 +157,10 @@ public class ReservasController {
         Reserva seleccionada = tblReservas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             mostrarError("Seleccione una reserva de la tabla para eliminar.");
+            return;
+        }
+        if (!seleccionada.esEditable()) {
+            mostrarError("La reserva " + seleccionada.getCodigo() + " está Realizada: no se puede eliminar.");
             return;
         }
 
@@ -168,6 +179,39 @@ public class ReservasController {
             limpiarCampos();
             mostrarExito(describir(seleccionada) + " eliminada correctamente.");
         } catch (DataException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    private void avanzarEstado() {
+        Reserva seleccionada = tblReservas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarError("Seleccione una reserva de la tabla para avanzar su estado.");
+            return;
+        }
+        if (!seleccionada.esEditable()) {
+            mostrarError("La reserva " + seleccionada.getCodigo() + " ya está Realizada: no tiene un estado siguiente.");
+            return;
+        }
+
+        String estadoSiguiente = seleccionada.getEstado().siguiente().getDescripcion();
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar cambio de estado");
+        confirmacion.setHeaderText("¿Cambiar " + describir(seleccionada) + " a " + estadoSiguiente + "?");
+        confirmacion.setContentText("Estado actual: " + seleccionada.getEstado().getDescripcion());
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            seleccionada.avanzarEstado();
+            dao.actualizar(seleccionada);
+            listarReservas();
+            limpiarCampos();
+            mostrarExito("La reserva " + seleccionada.getCodigo() + " ahora está " + estadoSiguiente + ".");
+        } catch (IllegalArgumentException | DataException e) {
+            listarReservas();
             mostrarError(e.getMessage());
         }
     }

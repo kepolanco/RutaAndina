@@ -9,6 +9,7 @@ public abstract class Reserva {
     private LocalDate fecha;
     private int cantidadPersonas;
     private Pasajero pasajero;
+    private EstadoReserva estado;
 
     protected Reserva(String codigo, String nombre, LocalDate fecha, int cantidadPersonas, Pasajero pasajero) {
         setCodigo(codigo);
@@ -16,6 +17,7 @@ public abstract class Reserva {
         setFecha(fecha);
         setCantidadPersonas(cantidadPersonas);
         setPasajero(pasajero);
+        this.estado = EstadoReserva.RESERVADA;
     }
 
     public String getCodigo() {
@@ -77,6 +79,16 @@ public abstract class Reserva {
         return pasajero.getNombreCompleto();
     }
 
+    public EstadoReserva getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoReserva estado) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado no puede estar vacío.");
+        }
+        this.estado = estado;
+    }
 
     /** La fecha de la reserva debe ser la fecha actual o una fecha futura. */
     public static void validarFechaNoPasada(LocalDate fecha) {
@@ -92,4 +104,12 @@ public abstract class Reserva {
     public abstract String getTipo();
 
     public abstract double calcularPrecioTotal();
+
+    public boolean esEditable() {
+        return !estado.esUltimo();
+    }
+
+    public void avanzarEstado() {
+        estado = estado.siguiente();
+    }
 }

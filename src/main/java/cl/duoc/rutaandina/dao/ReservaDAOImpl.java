@@ -2,6 +2,7 @@ package cl.duoc.rutaandina.dao;
 
 import cl.duoc.rutaandina.bbdd.ConexionBD;
 import cl.duoc.rutaandina.bbdd.DataException;
+import cl.duoc.rutaandina.model.EstadoReserva;
 import cl.duoc.rutaandina.model.Gastronomico;
 import cl.duoc.rutaandina.model.Pasajero;
 import cl.duoc.rutaandina.model.Reserva;
@@ -25,7 +26,7 @@ public class ReservaDAOImpl implements ReservaDAO {
     @Override
     public List<Reserva> obtenerTodos() throws DataException {
         List<Reserva> reservas = new ArrayList<>();
-        String sql = "SELECT r.codigo, r.id_tipo, r.nombre, r.fecha, r.cantidad_personas, " +
+        String sql = "SELECT r.codigo, r.id_tipo, r.nombre, r.fecha, r.cantidad_personas, r.estado, " +
                 "r.dificultad, r.distancia_km, r.degustaciones, r.incluye_vino, " +
                 "p.rut, p.nombre_completo, p.telefono, p.correo " +
                 "FROM reserva r JOIN pasajero p ON r.rut_pasajero = p.rut " +
@@ -63,6 +64,7 @@ public class ReservaDAOImpl implements ReservaDAO {
                             rs.getBoolean("incluye_vino")
                     );
                 }
+                reserva.setEstado(EstadoReserva.valueOf(rs.getString("estado")));
                 reservas.add(reserva);
             }
         } catch (SQLException e) {
@@ -96,7 +98,7 @@ public class ReservaDAOImpl implements ReservaDAO {
     @Override
     public void actualizar(Reserva reserva) throws DataException {
         String sql = "UPDATE reserva SET nombre = ?, fecha = ?, cantidad_personas = ?, rut_pasajero = ?, " +
-                "dificultad = ?, distancia_km = ?, degustaciones = ?, incluye_vino = ? " +
+                "dificultad = ?, distancia_km = ?, degustaciones = ?, incluye_vino = ?, estado = ? " +
                 "WHERE codigo = ?";
         try (Connection conexion = ConexionBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
@@ -105,7 +107,8 @@ public class ReservaDAOImpl implements ReservaDAO {
             ps.setInt(3, reserva.getCantidadPersonas());
             ps.setString(4, reserva.getPasajero().getRut());
             asignarDatosDelTipo(ps, 5, reserva);
-            ps.setString(9, reserva.getCodigo());
+            ps.setString(9, reserva.getEstado().name());
+            ps.setString(10, reserva.getCodigo());
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new DataException("No fue posible actualizar la reserva en la base de datos.", e);

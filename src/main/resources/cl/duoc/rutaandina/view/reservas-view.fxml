@@ -118,6 +118,11 @@
                 <Font size="15.0" />
             </font>
         </Button>
+        <Button fx:id="btnAvanzarEstado" layoutX="528" layoutY="372" mnemonicParsing="false" prefHeight="35.0" prefWidth="190.0" style="-fx-background-color: #E65100; -fx-text-fill: white; -fx-font-weight: bold;" text="AVANZAR ESTADO">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
 
         <Label fx:id="lblMensaje" layoutX="24.0" layoutY="422" prefHeight="36.0" prefWidth="952.0" wrapText="true" />
 
@@ -139,7 +144,8 @@
                 <TableColumn fx:id="colNombre" prefWidth="200.0" text="NOMBRE" />
                 <TableColumn fx:id="colFecha" prefWidth="100.0" text="FECHA" />
                 <TableColumn fx:id="colPersonas" prefWidth="80.0" text="PERSONAS" />
-                <TableColumn fx:id="colPasajero" prefWidth="220.0" text="PASAJERO" />
+                <TableColumn fx:id="colPasajero" prefWidth="170.0" text="PASAJERO" />
+                <TableColumn fx:id="colEstado" prefWidth="100.0" text="ESTADO" />
                 <TableColumn fx:id="colPrecio" prefWidth="130.0" text="PRECIO TOTAL" />
             </columns>
         </TableView>
