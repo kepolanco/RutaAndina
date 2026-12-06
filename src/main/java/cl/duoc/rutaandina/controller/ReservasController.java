@@ -52,7 +52,7 @@ public class ReservasController {
     private Button btnCrear, btnEditar, btnEliminar, btnLimpiar, btnAvanzarEstado;
 
     @FXML
-    private Label lblMensaje;
+    private Label lblMensaje, lblCantidadReservas, lblSumaTotal;
 
     @FXML
     private TableView<Reserva> tblReservas;
@@ -223,6 +223,16 @@ public class ReservasController {
             reservas.clear();
             mostrarError("Error al leer la información: " + e.getMessage());
         }
+        actualizarIndicadores();
+    }
+
+    private void actualizarIndicadores() {
+        double suma = 0;
+        for (Reserva reserva : reservas) {
+            suma += reserva.calcularPrecioTotal();
+        }
+        lblCantidadReservas.setText("Reservas registradas: " + reservas.size());
+        lblSumaTotal.setText("Suma de precios: " + formatearPesos(suma));
     }
 
     private void aplicarFiltro() {

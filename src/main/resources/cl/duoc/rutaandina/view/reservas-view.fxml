@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="780.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.rutaandina.controller.ReservasController">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.rutaandina.controller.ReservasController">
     <children>
         <AnchorPane prefHeight="80.0" prefWidth="1000.0" style="-fx-background-color: #5D4037;">
             <children>
@@ -126,18 +126,33 @@
 
         <Label fx:id="lblMensaje" layoutX="24.0" layoutY="422" prefHeight="36.0" prefWidth="952.0" wrapText="true" />
 
-        <Label layoutX="24" layoutY="470" style="-fx-font-weight: bold;" text="Reservas registradas">
+        <AnchorPane layoutX="24.0" layoutY="470.0" prefHeight="40.0" prefWidth="952.0" style="-fx-background-color: #EFEBE9; -fx-border-color: #A1887F;">
+            <children>
+                <Label fx:id="lblCantidadReservas" layoutX="14.0" layoutY="9.0" style="-fx-font-weight: bold; -fx-text-fill: #3E2723;" text="Reservas registradas: 0">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblSumaTotal" layoutX="400.0" layoutY="9.0" style="-fx-font-weight: bold; -fx-text-fill: #3E2723;" text="Suma de precios: $0">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+
+        <Label layoutX="24" layoutY="525" style="-fx-font-weight: bold;" text="Reservas registradas">
             <font>
                 <Font size="18.0" />
             </font>
         </Label>
-        <Label layoutX="560" layoutY="473" style="-fx-font-weight: bold;" text="Buscar:">
+        <Label layoutX="560" layoutY="528" style="-fx-font-weight: bold;" text="Buscar:">
             <font>
                 <Font size="14.0" />
             </font>
         </Label>
-        <TextField fx:id="txtBuscar" layoutX="626" layoutY="470" prefHeight="27.0" prefWidth="350.0" promptText="Código, nombre o pasajero" />
-        <TableView fx:id="tblReservas" layoutX="24.0" layoutY="500" prefHeight="260.0" prefWidth="952.0">
+        <TextField fx:id="txtBuscar" layoutX="626" layoutY="525" prefHeight="27.0" prefWidth="350.0" promptText="Código, nombre o pasajero" />
+        <TableView fx:id="tblReservas" layoutX="24.0" layoutY="560" prefHeight="220.0" prefWidth="952.0">
             <columns>
                 <TableColumn fx:id="colCodigo" prefWidth="70.0" text="CÓDIGO" />
                 <TableColumn fx:id="colTipo" prefWidth="110.0" text="TIPO" />
