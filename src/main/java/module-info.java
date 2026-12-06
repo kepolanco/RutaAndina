@@ -6,6 +6,6 @@ module cl.duoc.rutaandina {
 
     //opens cl.duoc.rutaandina to javafx.fxml;
     //opens cl.duoc.rutaandina.controller to javafx.fxml;
-    //opens cl.duoc.rutaandina.model to javafx.base;
+    opens cl.duoc.rutaandina.model to javafx.base;
     //exports cl.duoc.rutaandina;
 }
