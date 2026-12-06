@@ -47,3 +47,23 @@ INSERT INTO reserva (codigo, id_tipo, nombre, fecha, cantidad_personas, estado, 
                      dificultad, distancia_km, degustaciones, incluye_vino) VALUES
                                                                                 ('R001', 1, 'Laguna del Inca', CURDATE() + INTERVAL 10 DAY, 2, 'RESERVADA', '12345678-5', 'Media', 12.5, NULL, NULL),
                                                                                 ('R002', 2, 'Ruta del vino Casablanca', CURDATE() + INTERVAL 20 DAY, 4, 'PAGADA', '9876543-K', NULL, NULL, 5, TRUE);
+
+INSERT INTO pasajero (rut, nombre_completo, telefono, correo) VALUES
+    ('15678234-2', 'Valentina Muñoz Araya', '956781234', 'valentina.munoz@correo.cl'),
+    ('18234567-9', 'Matías González Pino', '934567812', 'matias.gonzalez@correo.cl'),
+    ('20345678-1', 'Fernanda Castro Vidal', '978123456', 'fernanda.castro@correo.cl'),
+    ('11222333-4', 'Joaquín Fuentes Lagos', '965432187', 'joaquin.fuentes@correo.cl'),
+    ('7654321-6', 'Isidora Reyes Tapia', '945678123', 'isidora.reyes@correo.cl');
+
+INSERT INTO reserva (codigo, id_tipo, nombre, fecha, cantidad_personas, estado, rut_pasajero,
+                     dificultad, distancia_km, degustaciones, incluye_vino) VALUES
+    ('R003', 1, 'Cajón del Maipo', CURDATE() + INTERVAL 5 DAY, 3, 'RESERVADA', '15678234-2', 'Baja', 8.0, NULL, NULL),
+    ('R004', 2, 'Sabores del Valle de Colchagua', CURDATE() + INTERVAL 15 DAY, 2, 'RESERVADA', '18234567-9', NULL, NULL, 6, FALSE),
+    ('R005', 1, 'Cerro La Campana', CURDATE(), 5, 'EN_CURSO', '20345678-1', 'Alta', 14.0, NULL, NULL),
+    ('R006', 2, 'Picadas de Valparaíso', CURDATE() - INTERVAL 10 DAY, 6, 'REALIZADA', '9876543-K', NULL, NULL, 4, FALSE),
+    ('R007', 1, 'Glaciar El Morado', CURDATE() - INTERVAL 20 DAY, 4, 'REALIZADA', '12345678-5', 'Alta', 16.0, NULL, NULL),
+    ('R008', 2, 'Ruta del vino Maipo Alto', CURDATE() + INTERVAL 30 DAY, 8, 'PAGADA', '11222333-4', NULL, NULL, 8, TRUE),
+    ('R009', 1, 'Santuario El Cañi', CURDATE() + INTERVAL 40 DAY, 1, 'RESERVADA', '11222333-4', 'Baja', 9.5, NULL, NULL),
+    ('R010', 2, 'Cocina mapuche en Temuco', CURDATE() + INTERVAL 25 DAY, 3, 'PAGADA', '15678234-2', NULL, NULL, 3, FALSE),
+    ('R011', 1, 'Valle de la Luna', CURDATE() + INTERVAL 12 DAY, 10, 'PAGADA', '18234567-9', 'Media', 6.0, NULL, NULL),
+    ('R012', 2, 'Mariscos de Quintay', CURDATE(), 2, 'EN_CURSO', '20345678-1', NULL, NULL, 5, TRUE);
