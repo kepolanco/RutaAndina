@@ -126,6 +126,12 @@
                 <Font size="18.0" />
             </font>
         </Label>
+        <Label layoutX="560" layoutY="473" style="-fx-font-weight: bold;" text="Buscar:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtBuscar" layoutX="626" layoutY="470" prefHeight="27.0" prefWidth="350.0" promptText="Código, nombre o pasajero" />
         <TableView fx:id="tblReservas" layoutX="24.0" layoutY="500" prefHeight="260.0" prefWidth="952.0">
             <columns>
                 <TableColumn fx:id="colCodigo" prefWidth="70.0" text="CÓDIGO" />

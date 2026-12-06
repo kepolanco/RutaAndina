@@ -11,6 +11,8 @@ import cl.duoc.rutaandina.model.Reserva;
 import cl.duoc.rutaandina.model.Trekking;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -25,6 +27,8 @@ public class ReservasController {
     private final PasajeroDAO pasajeroDao = new PasajeroDAOImpl();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
+    private final ObservableList<Reserva> reservas = FXCollections.observableArrayList();
+    private final FilteredList<Reserva> reservasFiltradas = new FilteredList<>(reservas, r -> true);
 
     @FXML
     private ComboBox<String> cmbTipo, cmbDificultad;
@@ -33,7 +37,7 @@ public class ReservasController {
     private ComboBox<Pasajero> cmbPasajero;
 
     @FXML
-    private TextField txtCodigo, txtNombre, txtDistanciaKm;
+    private TextField txtCodigo, txtNombre, txtDistanciaKm, txtBuscar;
 
     @FXML
     private DatePicker dpFecha;
@@ -64,7 +68,6 @@ public class ReservasController {
 
     @FXML
     public void initialize() {
-        // Cargar ComboBox con los tipos disponibles y las dificultades
         cmbTipo.getItems().addAll(Trekking.TIPO, Gastronomico.TIPO);
         cmbTipo.valueProperty().addListener((obs, anterior, actual) -> habilitarCamposPorTipo());
         cmbDificultad.getItems().addAll(Trekking.DIFICULTADES);
@@ -78,11 +81,12 @@ public class ReservasController {
         colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         colPersonas.setCellValueFactory(new PropertyValueFactory<>("cantidadPersonas"));
         colPasajero.setCellValueFactory(new PropertyValueFactory<>("nombrePasajero"));
-        // El precio es un cálculo (no un atributo): se muestra con formato $xx.xxx
         colPrecio.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearPesos(c.getValue().calcularPrecioTotal())));
         tblReservas.setPlaceholder(new Label("No hay reservas para mostrar."));
 
+        tblReservas.setItems(reservasFiltradas);
+        txtBuscar.textProperty().addListener((obs, anterior, actual) -> aplicarFiltro());
         tblReservas.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
             if (actual != null) {
                 mostrarEnFormulario(actual);
@@ -102,8 +106,6 @@ public class ReservasController {
         limpiarCampos();
         listarReservas();
     }
-
-    // ---------------------------------------------------------------- acciones
 
     private void guardarReserva() {
         if (tblReservas.getSelectionModel().getSelectedItem() != null) {
@@ -172,11 +174,19 @@ public class ReservasController {
 
     private void listarReservas() {
         try {
-            tblReservas.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+            reservas.setAll(dao.obtenerTodos());
         } catch (DataException e) {
-            tblReservas.getItems().clear();
+            reservas.clear();
             mostrarError("Error al leer la información: " + e.getMessage());
         }
+    }
+
+    private void aplicarFiltro() {
+        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
+        reservasFiltradas.setPredicate(r -> texto.isEmpty()
+                || r.getCodigo().toLowerCase().contains(texto)
+                || r.getNombre().toLowerCase().contains(texto)
+                || r.getNombrePasajero().toLowerCase().contains(texto));
     }
 
     private void cargarPasajeros() {
